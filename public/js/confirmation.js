@@ -173,9 +173,6 @@
       website: elements.honeypot.value,
     };
     elements.formError.hidden = true;
-    const whatsappWindow = null;
-    whatsappWindow.location.replace(whatsappUrl);
-    if (whatsappWindow) whatsappWindow.opener = null;
     setSubmitting(true);
     try {
       const response = await fetch('/api/orders', {
