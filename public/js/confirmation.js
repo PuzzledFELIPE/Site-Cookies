@@ -173,7 +173,7 @@
       website: elements.honeypot.value,
     };
     elements.formError.hidden = true;
-    const whatsappWindow = window.open('about:blank', '_blank');
+    whatsappWindow.location.replace(whatsappUrl);
     if (whatsappWindow) whatsappWindow.opener = null;
     setSubmitting(true);
     try {
