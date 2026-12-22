@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#4a2028">
+  <meta name="description" content="Cookies artesanais feitos com carinho. Escolha seus sabores e envie seu pedido.">
+  <title>Cookies Artesanais — um carinho em cada mordida</title>
+  <link rel="stylesheet" href="/css/styles.css">
+  <script src="/js/app.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#catalog-title">Pular para o catálogo</a>
+  <header class="site-header">
+    <a class="brand" href="/" aria-label="Cookies Artesanais, página inicial">
+      <span class="brand-mark" aria-hidden="true">✦</span>
+      <span>Cookies <em>Artesanais</em></span>
+    </a>
+    <a class="privacy-link" href="/privacidade.html">Privacidade</a>
+  </header>
+
+  <main id="main-content">
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="hero-copy">
+        <p class="eyebrow">FEITOS À MÃO, COM CARINHO</p>
+        <h1 id="hero-title" class="menu-title">
+          <span class="cookie-brush">Cookies <span class="title-heart" aria-hidden="true">♡</span></span>
+          <span class="artisan-ribbon">Artesanais <span aria-hidden="true">♡</span></span>
+        </h1>
+        <p class="hero-description">Cookies fresquinhos, ingredientes especiais e aquele sabor que deixa o dia mais gostoso.</p>
+        <a class="hero-link" href="#catalog-title">Escolha seu sabor <span aria-hidden="true">↓</span></a>
+      </div>
+      <div class="hero-art" aria-hidden="true">
+        <span class="art-sparkle sparkle-one">✦</span>
+        <span class="art-sparkle sparkle-two">✧</span>
+        <span class="art-cookie">🍪</span>
+        <span class="art-caption">feito com<br>amor &amp; chocolate</span>
+      </div>
+    </section>
+
+    <section class="catalog-section" aria-labelledby="catalog-title">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">ESCOLHIDOS COM AMOR</p>
+          <h2 id="catalog-title" tabindex="-1">Cardápio de cookies</h2>
+        </div>
+        <p class="section-note">Qual vai adoçar seu dia?</p>
+      </div>
+      <p id="catalog-status" class="visually-hidden" role="status" aria-live="polite"></p>
+      <div id="product-grid" class="product-grid" aria-busy="true"></div>
+    </section>
+
+    <section id="cart-details" class="cart-details" aria-labelledby="cart-details-title" hidden>
+      <div class="cart-heading">
+        <div>
+          <p class="eyebrow">SUA SELEÇÃO</p>
+          <h2 id="cart-details-title">Seu carrinho</h2>
+        </div>
+        <p id="cart-item-count" class="cart-item-count" aria-live="polite"></p>
+      </div>
+      <ul id="cart-items" class="cart-list"></ul>
+      <div class="cart-total"><span>Total do pedido</span><strong id="cart-total">R$ 0,00</strong></div>
+    </section>
+
+    <section class="order-banner" aria-labelledby="order-banner-title">
+      <div class="banner-icon" aria-hidden="true">🛒</div>
+      <div class="banner-copy">
+        <p class="eyebrow">SEU MOMENTO DOCE COMEÇA AQUI</p>
+        <h2 id="order-banner-title">Já escolheu os seus?</h2>
+        <p>Monte seu carrinho e envie seu pedido em poucos passos.</p>
+      </div>
+      <button id="checkout-button" class="button button-light" type="button" disabled>
+        <span>FAÇA JÁ O SEU PEDIDO!</span>
+        <span class="button-arrow" aria-hidden="true">→</span>
+      </button>
+    </section>
+    <p id="empty-cart-warning" class="empty-cart-warning" role="status" aria-live="polite">Escolha ao menos um cookie para fazer seu pedido.</p>
+    <p class="payment-note">O pagamento é feito pessoalmente, na entrega. Nenhum pagamento é solicitado neste site.</p>
+  </main>
+
+  <footer class="site-footer">
+    <a class="footer-brand" href="/">Cookies Artesanais</a>
+    <span>Feitos para compartilhar momentos felizes.</span>
+    <a href="/privacidade.html">Política de privacidade</a>
+  </footer>
+
+  <div id="live-announcement" class="visually-hidden" role="status" aria-live="polite" aria-atomic="true"></div>
+  <button id="fixed-cart-button" class="fixed-cart-button" type="button" aria-label="Ver carrinho, 0 itens">
+    <span aria-hidden="true">🛒</span>
+    <span id="fixed-cart-count" class="fixed-cart-count" aria-live="polite">0</span>
+  </button>
+</body>
+</html>

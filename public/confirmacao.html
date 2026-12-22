@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#5c0f1a">
+  <meta name="description" content="Confira seu pedido de cookies artesanais e combine a entrega.">
+  <title>Confirmação do pedido — Cookies Artesanais</title>
+  <link rel="stylesheet" href="/css/styles.css">
+  <script src="/js/whatsapp-link.js" defer></script>
+  <script src="/js/confirmation.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#confirmation-title">Pular para a confirmação</a>
+  <header class="site-header">
+    <a class="brand" href="/" aria-label="Cookies Artesanais, página inicial">
+      <span class="brand-mark" aria-hidden="true">♡</span>
+      <span>Cookies <em>Artesanais</em></span>
+    </a>
+    <a class="privacy-link" href="/privacidade.html">Privacidade</a>
+  </header>
+
+  <main id="confirmation-panel" class="confirmation-page">
+    <div class="confirmation-card">
+      <p class="eyebrow">SÓ MAIS UM PASSINHO</p>
+      <h1 id="confirmation-title" tabindex="-1">Confirme seu pedido</h1>
+      <p class="confirmation-intro">Confira os sabores e preencha seus dados para combinarmos a entrega.</p>
+      <p class="privacy-warning">Ao continuar, seus dados serão incluídos na URL de abertura do WhatsApp (wa.me). Essa URL pode aparecer no histórico do navegador e ser processada pela Meta/WhatsApp. Os números de destino das empresas ficam visíveis no código do site. Revise a mensagem e toque em Enviar no WhatsApp para concluir.</p>
+
+      <section class="order-summary" aria-labelledby="summary-title">
+        <h2 id="summary-title">Resumo do pedido</h2>
+        <ul id="confirmation-items" class="summary-list"></ul>
+        <div class="summary-total"><span>Total</span><strong id="confirmation-total">R$ 0,00</strong></div>
+        <p class="payment-note confirmation-payment">O pagamento será feito pessoalmente, na entrega.</p>
+      </section>
+      <p id="cart-error" class="form-error" role="alert" hidden></p>
+
+      <form id="order-form" class="confirmation-form" novalidate>
+        <label for="customer-name">Nome completo</label>
+        <input id="customer-name" name="name" autocomplete="name" minlength="2" maxlength="80" required>
+
+        <label for="customer-workplace">Empresa</label>
+        <select id="customer-workplace" name="workplace" autocomplete="organization" required>
+          <option value="">Selecione sua empresa</option>
+          <option value="GROB">GROB</option>
+          <option value="A.C. Camargo">A.C. Camargo</option>
+        </select>
+
+        <label for="customer-phone">Telefone com DDD</label>
+        <input id="customer-phone" name="phone" type="tel" inputmode="numeric" autocomplete="tel" placeholder="(11) 91234-5678" maxlength="20" required aria-describedby="phone-help">
+        <small id="phone-help">Informe um telefone com DDD (10 ou 11 números).</small>
+
+        <label class="consent-row" for="privacy-consent">
+          <input id="privacy-consent" name="consent" type="checkbox" required>
+          <span>Concordo em compartilhar meu nome, local de trabalho e telefone apenas para a entrega deste pedido. Entendo que esses dados serão incluídos no link do WhatsApp para que eu revise e envie a mensagem. Leia a <a href="/privacidade.html" target="_blank" rel="noopener noreferrer">política de privacidade</a>.</span>
+        </label>
+
+        <div class="honeypot" aria-hidden="true">
+          <label for="website">Deixe este campo vazio</label>
+          <input id="website" name="website" tabindex="-1" autocomplete="off">
+        </div>
+        <p id="form-error" class="form-error" role="alert" tabindex="-1" hidden></p>
+        <button id="submit-order" class="button button-primary submit-button" type="submit">
+          <span class="submit-label">Confirmar pedido</span>
+          <span class="submit-spinner" aria-hidden="true"></span>
+        </button>
+        <p class="form-footnote">O pedido só será realizado depois que você enviar a mensagem pelo WhatsApp.</p>
+      </form>
+    </div>
+  </main>
+
+  <main id="success-view" class="success-view" aria-labelledby="success-title" hidden>
+    <div class="success-card">
+      <div class="success-icon" aria-hidden="true">↗</div>
+      <p class="eyebrow">MENSAGEM PRONTA</p>
+      <h1 id="success-title">Quase lá!</h1>
+      <p>O WhatsApp deve abrir com a mensagem preenchida. Se isso não acontecer, use o botão abaixo. Confira os dados e toque em Enviar para concluir o pedido.</p>
+      <a id="open-whatsapp" class="button button-primary whatsapp-fallback" href="#" target="_blank" rel="noopener noreferrer" hidden>Abrir WhatsApp para enviar</a>
+      <p class="order-number-label">Número de referência</p>
+      <strong id="success-order-number" class="order-number"></strong>
+      <p class="payment-note">O pagamento será feito pessoalmente, na entrega.</p>
+      <button id="new-order" class="button button-primary" type="button">Fazer novo pedido</button>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <a class="footer-brand" href="/">Cookies Artesanais</a>
+    <span>Feitos para compartilhar momentos felizes.</span>
+    <a href="/privacidade.html">Política de privacidade</a>
+  </footer>
+  <div id="live-announcement" class="visually-hidden" role="status" aria-live="polite" aria-atomic="true"></div>
+</body>
+</html>

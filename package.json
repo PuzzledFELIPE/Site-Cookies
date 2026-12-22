@@ -1,0 +1,20 @@
+{
+  "name": "cookies-artesanais",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Catálogo e pedidos de cookies artesanais com API Express e link de confirmação WhatsApp.",
+  "main": "src/server.js",
+  "scripts": {
+    "start": "node src/server.js",
+    "dev": "node --watch src/server.js",
+    "test": "node --test",
+    "check": "node --check src/server.js && node --check src/app.js && node --check src/catalog.js && node --check src/orders.js && node --check public/js/app.js && node --check public/js/confirmation.js && node --check public/js/whatsapp-link.js"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "dependencies": {
+    "dotenv": "^16.4.7",
+    "express": "^4.21.2"
+  }
+}
