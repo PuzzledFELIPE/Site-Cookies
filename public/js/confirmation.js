@@ -173,6 +173,7 @@
       website: elements.honeypot.value,
     };
     elements.formError.hidden = true;
+    const whatsappWindow = null;
     whatsappWindow.location.replace(whatsappUrl);
     if (whatsappWindow) whatsappWindow.opener = null;
     setSubmitting(true);
@@ -195,9 +196,6 @@
       const whatsappUrl = window.CookiesWhatsApp.createWhatsAppLink(result.message, customer.workplace);
       elements.openWhatsApp.href = whatsappUrl;
       elements.openWhatsApp.hidden = false;
-      if (whatsappWindow && !whatsappWindow.closed) {
-        whatsappWindow.location.replace(whatsappUrl);
-      }
       elements.successNumber.textContent = result.orderNumber;
       elements.panel.hidden = true;
       elements.success.hidden = false;
@@ -207,7 +205,6 @@
       announce('Mensagem preparada. Abra o WhatsApp, revise os dados e toque em enviar.');
       idempotencyKey = null;
     } catch (error) {
-      if (whatsappWindow && !whatsappWindow.closed) whatsappWindow.close();
       elements.formError.textContent = error && error.status === 429
         ? 'Muitas tentativas em sequência. Aguarde alguns minutos e tente novamente.'
         : 'Não foi possível enviar seu pedido agora. Confira sua conexão e tente novamente.';
