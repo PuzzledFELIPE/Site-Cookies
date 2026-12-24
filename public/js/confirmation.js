@@ -173,6 +173,8 @@
       website: elements.honeypot.value,
     };
     elements.formError.hidden = true;
+    const whatsappWindow = window.open('about:blank', '_blank');
+    if (whatsappWindow) whatsappWindow.opener = null;
     setSubmitting(true);
     try {
       const response = await fetch('/api/orders', {
@@ -193,15 +195,21 @@
       const whatsappUrl = window.CookiesWhatsApp.createWhatsAppLink(result.message, customer.workplace);
       elements.openWhatsApp.href = whatsappUrl;
       elements.openWhatsApp.hidden = false;
+      if (whatsappWindow && !whatsappWindow.closed) {
+        whatsappWindow.location.replace(whatsappUrl);
+      }
       elements.successNumber.textContent = result.orderNumber;
       elements.panel.hidden = true;
       elements.success.hidden = false;
       const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
       elements.success.scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth', block: 'start' });
       elements.newOrder.focus({ preventScroll: true });
-      announce('Mensagem preparada. Abra o WhatsApp, revise os dados e toque em enviar.');
+      announce(whatsappWindow && !whatsappWindow.closed
+        ? 'WhatsApp aberto com a mensagem pronta. Confira os dados e toque em enviar.'
+        : 'Mensagem preparada. Use o botão Abrir WhatsApp, confira os dados e toque em enviar.');
       idempotencyKey = null;
     } catch (error) {
+      if (whatsappWindow && !whatsappWindow.closed) whatsappWindow.close();
       elements.formError.textContent = error && error.status === 429
         ? 'Muitas tentativas em sequência. Aguarde alguns minutos e tente novamente.'
         : 'Não foi possível enviar seu pedido agora. Confira sua conexão e tente novamente.';
